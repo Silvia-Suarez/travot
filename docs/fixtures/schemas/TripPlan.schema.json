@@ -1,0 +1,797 @@
+{
+  "$defs": {
+    "AirportRef": {
+      "properties": {
+        "iata": {
+          "title": "Iata",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "distance_km": {
+          "title": "Distance Km",
+          "type": "number"
+        }
+      },
+      "required": [
+        "iata",
+        "name",
+        "city",
+        "distance_km"
+      ],
+      "title": "AirportRef",
+      "type": "object"
+    },
+    "Block": {
+      "properties": {
+        "start": {
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "title": "End",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "meal",
+            "activity",
+            "transfer",
+            "rest",
+            "free",
+            "flight",
+            "lodging"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "cost_estimate": {
+          "default": 0,
+          "title": "Cost Estimate",
+          "type": "number"
+        },
+        "cost_is_estimate": {
+          "default": true,
+          "title": "Cost Is Estimate",
+          "type": "boolean"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "warnings": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "kind",
+        "title"
+      ],
+      "title": "Block",
+      "type": "object"
+    },
+    "Budget": {
+      "properties": {
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "budget_total": {
+          "title": "Budget Total",
+          "type": "number"
+        },
+        "lines": {
+          "items": {
+            "$ref": "#/$defs/BudgetLine"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "total": {
+          "title": "Total",
+          "type": "number"
+        },
+        "difference": {
+          "title": "Difference",
+          "type": "number"
+        },
+        "over_budget": {
+          "title": "Over Budget",
+          "type": "boolean"
+        },
+        "usage_ratio": {
+          "title": "Usage Ratio",
+          "type": "number"
+        }
+      },
+      "required": [
+        "currency",
+        "budget_total",
+        "lines",
+        "total",
+        "difference",
+        "over_budget",
+        "usage_ratio"
+      ],
+      "title": "Budget",
+      "type": "object"
+    },
+    "BudgetLine": {
+      "properties": {
+        "category": {
+          "enum": [
+            "flights",
+            "lodging",
+            "food",
+            "activities",
+            "local_transport",
+            "extras"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "amount": {
+          "title": "Amount",
+          "type": "number"
+        },
+        "is_estimate": {
+          "title": "Is Estimate",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "category",
+        "amount",
+        "is_estimate"
+      ],
+      "title": "BudgetLine",
+      "type": "object"
+    },
+    "DayPlan": {
+      "properties": {
+        "day_number": {
+          "title": "Day Number",
+          "type": "integer"
+        },
+        "date": {
+          "format": "date",
+          "title": "Date",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "blocks": {
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "title": "Blocks",
+          "type": "array"
+        }
+      },
+      "required": [
+        "day_number",
+        "date",
+        "title",
+        "blocks"
+      ],
+      "title": "DayPlan",
+      "type": "object"
+    },
+    "DestinationInfo": {
+      "properties": {
+        "city": {
+          "title": "City",
+          "type": "string"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "country_code": {
+          "title": "Country Code",
+          "type": "string"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "airports": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/AirportRef"
+          },
+          "title": "Airports",
+          "type": "array"
+        }
+      },
+      "required": [
+        "city",
+        "country",
+        "country_code"
+      ],
+      "title": "DestinationInfo",
+      "type": "object"
+    },
+    "Extra": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "why": {
+          "title": "Why",
+          "type": "string"
+        },
+        "cost_estimate": {
+          "title": "Cost Estimate",
+          "type": "number"
+        },
+        "suggested_day": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Suggested Day"
+        },
+        "added": {
+          "default": false,
+          "title": "Added",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "why",
+        "cost_estimate"
+      ],
+      "title": "Extra",
+      "type": "object"
+    },
+    "FlightOption": {
+      "properties": {
+        "airline": {
+          "title": "Airline",
+          "type": "string"
+        },
+        "flight_numbers": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Flight Numbers",
+          "type": "array"
+        },
+        "departure_airport": {
+          "title": "Departure Airport",
+          "type": "string"
+        },
+        "arrival_airport": {
+          "title": "Arrival Airport",
+          "type": "string"
+        },
+        "departure_time": {
+          "format": "date-time",
+          "title": "Departure Time",
+          "type": "string"
+        },
+        "arrival_time": {
+          "format": "date-time",
+          "title": "Arrival Time",
+          "type": "string"
+        },
+        "duration_minutes": {
+          "title": "Duration Minutes",
+          "type": "integer"
+        },
+        "stops": {
+          "title": "Stops",
+          "type": "integer"
+        },
+        "price_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Total"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "booking_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Booking Url"
+        },
+        "is_international": {
+          "title": "Is International",
+          "type": "boolean"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "airline",
+        "departure_airport",
+        "arrival_airport",
+        "departure_time",
+        "arrival_time",
+        "duration_minutes",
+        "stops",
+        "currency",
+        "is_international",
+        "source"
+      ],
+      "title": "FlightOption",
+      "type": "object"
+    },
+    "FlightsSection": {
+      "properties": {
+        "outbound": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlightOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "inbound": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FlightOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "search_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Search Url"
+        }
+      },
+      "title": "FlightsSection",
+      "type": "object"
+    },
+    "LodgingOption": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "type": {
+          "title": "Type",
+          "type": "string"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rating"
+        },
+        "reviews": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reviews"
+        },
+        "price_per_night": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Per Night"
+        },
+        "price_total": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Price Total"
+        },
+        "currency": {
+          "title": "Currency",
+          "type": "string"
+        },
+        "lat": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lat"
+        },
+        "lon": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lon"
+        },
+        "area": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Area"
+        },
+        "check_in_time": {
+          "default": "15:00",
+          "title": "Check In Time",
+          "type": "string"
+        },
+        "check_out_time": {
+          "default": "12:00",
+          "title": "Check Out Time",
+          "type": "string"
+        },
+        "booking_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Booking Url"
+        },
+        "thumbnail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Thumbnail"
+        },
+        "source": {
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "type",
+        "currency",
+        "source"
+      ],
+      "title": "LodgingOption",
+      "type": "object"
+    },
+    "LodgingSection": {
+      "properties": {
+        "main": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LodgingOption"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "alternatives": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/LodgingOption"
+          },
+          "maxItems": 2,
+          "title": "Alternatives",
+          "type": "array"
+        },
+        "search_url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Search Url"
+        }
+      },
+      "title": "LodgingSection",
+      "type": "object"
+    },
+    "PlanWarning": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "allergen",
+            "estimate",
+            "quota",
+            "tool_failure",
+            "weather",
+            "other"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "message": {
+          "title": "Message",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "message"
+      ],
+      "title": "PlanWarning",
+      "type": "object"
+    },
+    "SourceRecord": {
+      "properties": {
+        "field": {
+          "title": "Field",
+          "type": "string"
+        },
+        "tool": {
+          "title": "Tool",
+          "type": "string"
+        },
+        "fetched_at": {
+          "format": "date-time",
+          "title": "Fetched At",
+          "type": "string"
+        },
+        "from_cache": {
+          "title": "From Cache",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "tool",
+        "fetched_at",
+        "from_cache"
+      ],
+      "title": "SourceRecord",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "trip_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Trip Id"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "travelers": {
+      "title": "Travelers",
+      "type": "integer"
+    },
+    "start_date": {
+      "format": "date",
+      "title": "Start Date",
+      "type": "string"
+    },
+    "end_date": {
+      "format": "date",
+      "title": "End Date",
+      "type": "string"
+    },
+    "destination": {
+      "$ref": "#/$defs/DestinationInfo"
+    },
+    "flights": {
+      "$ref": "#/$defs/FlightsSection"
+    },
+    "lodging": {
+      "$ref": "#/$defs/LodgingSection"
+    },
+    "days": {
+      "items": {
+        "$ref": "#/$defs/DayPlan"
+      },
+      "title": "Days",
+      "type": "array"
+    },
+    "budget": {
+      "$ref": "#/$defs/Budget"
+    },
+    "extras": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Extra"
+      },
+      "title": "Extras",
+      "type": "array"
+    },
+    "warnings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/PlanWarning"
+      },
+      "title": "Warnings",
+      "type": "array"
+    },
+    "sources": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/SourceRecord"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "weather_summary": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Weather Summary"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    }
+  },
+  "required": [
+    "currency",
+    "travelers",
+    "start_date",
+    "end_date",
+    "destination",
+    "flights",
+    "lodging",
+    "days",
+    "budget",
+    "generated_at"
+  ],
+  "title": "TripPlan",
+  "type": "object"
+}

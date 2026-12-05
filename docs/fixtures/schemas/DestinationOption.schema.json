@@ -1,0 +1,72 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "city": {
+      "title": "City",
+      "type": "string"
+    },
+    "country": {
+      "title": "Country",
+      "type": "string"
+    },
+    "country_code": {
+      "title": "Country Code",
+      "type": "string"
+    },
+    "lat": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lat"
+    },
+    "lon": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Lon"
+    },
+    "why": {
+      "title": "Why",
+      "type": "string"
+    },
+    "estimated_cost": {
+      "title": "Estimated Cost",
+      "type": "number"
+    },
+    "currency": {
+      "title": "Currency",
+      "type": "string"
+    },
+    "approx_weather": {
+      "title": "Approx Weather",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "city",
+    "country",
+    "country_code",
+    "why",
+    "estimated_cost",
+    "currency",
+    "approx_weather"
+  ],
+  "title": "DestinationOption",
+  "type": "object"
+}
