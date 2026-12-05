@@ -9,6 +9,7 @@ dependencies = [
     "fast-flights>=3.1.0",
     "fastapi>=0.165.2",
     "httpx>=0.29.0",
+    "langchain>=1.5.2",
     "langchain-core>=1.9.1",
     "langchain-openai>=1.8.7",
     "langgraph>=1.2.25",
