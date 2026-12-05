@@ -25,3 +25,5 @@
 ## S3 — API / Infra
 
 ## S4 — Frontend
+- D-S4-1 · 2026-12-05 · Paleta cálida con acento teal (`#0E7C86`), tipografía Syne + Figtree, tokens Tailwind v4 vía `@theme`. · Evitar púrpura/plantilla Vite; look limpio mobile-first sin librerías pesadas.
+- D-S4-2 · 2026-12-05 · Sprint 0 guarda el wizard en `sessionStorage` y navega a `/trip/draft-local`; sin API aún. · Fase 0/schemas listos en develop, pero cliente/SSE pertenecen al Sprint 1.
