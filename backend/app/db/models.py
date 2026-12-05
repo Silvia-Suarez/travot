@@ -29,6 +29,7 @@ class Trip(Base):
     plan: Mapped[dict | None] = mapped_column(JSONB, nullable=True)
     status: Mapped[str] = mapped_column(Text, nullable=False, server_default="pending")
     destination_options: Mapped[dict | list | None] = mapped_column(JSONB, nullable=True)
+    chosen_option_id: Mapped[str | None] = mapped_column(Text, nullable=True)
     share_id: Mapped[str | None] = mapped_column(Text, unique=True, nullable=True)
 
 
