@@ -1,5 +1,6 @@
 # Plan de trabajo paralelo — 4 sesiones con worktrees
 
+> **Equipo en varias máquinas** (cada persona puede correr 1+ sesiones, cada una en su worktree). La integración pasa por **GitHub** (PRs con `gh`).
 > Restricción: **~2 horas** de reloj, máxima velocidad, proceso mínimo, **sin CI**. Base de datos: **Supabase**.
 > Prioridades: **P0** = flujo núcleo (lugar fijo + fechas fijas, de punta a punta); **P1** = tipo de lugar, compartir, extras, chat; **P2** = se recorta si no hay tiempo.
 
@@ -25,7 +26,9 @@ Clave del paralelismo: **`TOOLS_MODE=fake`** (tools devuelven fixtures) y un **r
 | `hotfix/<slug>` | Arreglo urgente en producción. | `main` | `main` (+ tag patch) y `develop` |
 
 ### Reglas
-- El checkout principal `travot/` queda **siempre en `develop`** y es el "escritorio de integración": nadie edita ahí, solo se mergea.
+- En cada máquina, el clon principal `travot/` queda **siempre en `develop`** y no se edita: las sesiones trabajan en worktrees hermanos (`travot-s1`, …).
+- La única fuente de verdad es `origin/develop` en GitHub. Se integra con **PR + merge commit** (equivale a `--no-ff`), sin revisión obligatoria ni CI.
+- `main` solo recibe `release/*` y `hotfix/*`. **Nadie hace push directo a `main` ni a `develop`.**
 - Cada sesión trabaja solo en su worktree y solo en los archivos que le pertenecen (§6).
 - Commits pequeños, **Conventional Commits en inglés**, scope = área: `feat(tools): add hotels search with cache`.
 - **Merge frecuente:** al cerrar cada entregable (cada 20–30 min como máximo), no al final.
@@ -33,58 +36,57 @@ Clave del paralelismo: **`TOOLS_MODE=fake`** (tools devuelven fixtures) y un **r
 - `docs/DECISIONS.md`: cada sesión escribe **solo en su sección** (evita conflictos).
 - Sin CI: **prohibido mergear** con tests o lint en rojo.
 
-### Procedimiento de merge (desde el worktree de la sesión)
+### Procedimiento de integración (desde el worktree de la sesión, cualquier máquina)
 ```bash
 git add -A && git commit -m "feat(tools): …"
-git rebase develop                         # los worktrees comparten refs: no hace falta fetch
+git fetch origin && git rebase origin/develop
 # backend:  cd backend && uv run pytest -q && uv run ruff check . && uv run ruff format --check .
 # frontend: cd frontend && npm run build && npm run lint
-git -C ../travot merge --no-ff feature/s1-tools -m "merge: feature/s1-tools into develop"
-git -C ../travot push origin develop       # respaldo en GitHub
+git push --force-with-lease -u origin HEAD      # rama propia: force-with-lease es seguro tras rebase
+gh pr create --base develop --fill              # si ya hay PR abierto para la rama, omitir
+gh pr merge --merge                             # merge commit; NO borrar la rama si vas a seguir en ella
 ```
-- Si el merge falla (otra sesión mergeó justo antes): `git -C ../travot merge --abort`, repetir `git rebase develop` y volver a intentar.
-- Si `index.lock` existe porque otra sesión está mergeando: esperar unos segundos y reintentar (nunca borrar el lock a mano).
-- Tras mergear se puede seguir en la misma rama (el siguiente `rebase develop` solo reaplica lo nuevo) o abrir una nueva `feature/<sN>-<slug>` para el Sprint 2.
+- Si `gh pr merge` falla por conflicto (otra sesión integró antes): `git fetch origin && git rebase origin/develop`, resolver, tests, `push --force-with-lease` y reintentar.
+- Para seguir trabajando después de integrar: `git fetch origin && git rebase origin/develop` y continuar en la misma rama (el próximo PR solo lleva lo nuevo).
+- Para traer lo que integraron los demás en cualquier momento: `git fetch origin && git rebase origin/develop`.
 
 ### Release
 ```bash
-cd ../travot                                   # en develop, limpio
-git switch -c release/0.1.0
-# fixes mínimos, versión en backend/pyproject.toml y frontend/package.json
-git switch main && git merge --no-ff release/0.1.0 -m "release: 0.1.0"
-git tag -a v0.1.0 -m "MVP 0.1.0"
-git switch develop && git merge --no-ff release/0.1.0
-git push origin main develop --tags
-git branch -d release/0.1.0
+git fetch origin && git switch -c release/0.1.0 origin/develop
+# fixes mínimos + versión en backend/pyproject.toml y frontend/package.json
+git push -u origin release/0.1.0
+gh pr create --base main --title "release: 0.1.0" --fill && gh pr merge --merge
+git fetch origin && git tag -a v0.1.0 origin/main -m "MVP 0.1.0" && git push origin v0.1.0
+gh pr create --base develop --head release/0.1.0 --title "merge release 0.1.0 back" --fill && gh pr merge --merge --delete-branch
 ```
 
-## 3. Puesta en marcha de los worktrees (tras la Fase 0)
+## 3. Puesta en marcha en cada máquina
 
+Una vez por máquina:
 ```bash
-cd ~/Develop/PersonalProjects/travot          # en develop, con la Fase 0 mergeada
-for s in s1-tools s2-agent s3-api s4-frontend; do
-  git worktree add -b feature/$s ../travot-${s%%-*} develop
-  ln -s ../travot/.env ../travot-${s%%-*}/.env  # el .env real vive solo en travot/
-done
-git worktree list
+git clone git@github.com:Silvia-Suarez/travot.git && cd travot   # o, si ya lo tienes: git fetch origin
+git switch develop && git pull --ff-only
+cp .env.example .env    # cuando exista; llenar llaves (el .env vive solo en el clon principal)
+gh auth status          # gh debe estar autenticado para crear/mergear PRs
 ```
-Luego, 4 terminales:
+Por cada sesión que vaya a correr esa máquina:
 ```bash
-cd ../travot-s1 && claude    # pega: "Lee docs/sessions/S1-tools.md y ejecútalo."
-cd ../travot-s2 && claude    # pega: "Lee docs/sessions/S2-agent.md y ejecútalo."
-cd ../travot-s3 && claude    # pega: "Lee docs/sessions/S3-api.md y ejecútalo."
-cd ../travot-s4 && claude    # pega: "Lee docs/sessions/S4-frontend.md y ejecútalo."
+scripts/new-session.sh s4        # crea ../travot-s4 en feature/s4-frontend (desde la rama remota si ya existe, si no desde origin/develop) y enlaza .env
+cd ../travot-s4 && claude        # pega: "Lee docs/sessions/S4-frontend.md y ejecútalo."
 ```
-Recursos compartidos en local:
-- **Postgres:** un solo contenedor (`docker compose up -d db`, puerto 5432) para todos. Las migraciones solo las escribe S3. Los tests por defecto **no** usan DB (repos en memoria); los de DB se marcan `@pytest.mark.db`.
-- **Puertos:** API 8000 (solo S3 la levanta), Vite 5173 (solo S4). S1 y S2 no levantan servidores.
-- **Dependencias:** `uv sync` / `npm i` en cada worktree. Si una sesión agrega una dependencia, la agrega en su commit (`uv add …`); conflicto en `uv.lock` → regenerar con `uv lock` tras el rebase.
+Sesiones: `s0` (Fase 0), `s1` tools, `s2` agente, `s3` api, `s4` frontend. Asigna cada sesión a **una sola máquina** (dos personas nunca en la misma rama).
+
+Recursos locales (por máquina):
+- **Postgres:** `docker compose up -d db` (5432). Las migraciones solo las escribe S3. Los tests por defecto **no** usan DB (repos en memoria); los de DB van con `@pytest.mark.db`.
+- **Puertos:** API 8000 (S3), Vite 5173 (S4). S1 y S2 no levantan servidores.
+- **Dependencias:** `uv sync` / `npm ci` en cada worktree. Conflicto en `uv.lock`/`package-lock.json` → aceptar la versión de develop y regenerar (`uv lock` / `npm install`).
 
 Al terminar: `git worktree remove ../travot-sN` y `git branch -d feature/…`.
 
 ## 4. Fase 0 express — entregables (sesión actual, ≈20 min)
 
-- [ ] Rama `develop` desde `main`; commit de docs (`CLAUDE.md`, `docs/*`).
+- [x] Rama `develop` desde `main`; commit de docs; app de Vite + Tailwind (de Silvia) movida a `frontend/`.
+- La Fase 0 trabaja en `feature/s0-foundation` y **no toca `frontend/`** (S4 ya arrancó ahí).
 - [ ] `backend/` con `uv` (fastapi, uvicorn, sse-starlette, langgraph, langgraph-checkpoint-postgres, langchain-openai, pydantic-settings, httpx, sqlalchemy, alembic, psycopg[binary], airportsdata, fast-flights; dev: pytest, pytest-asyncio, respx, ruff). Config ruff.
 - [ ] `app/config.py` (Settings; lee `../.env` y `.env`).
 - [ ] **Contrato** `app/schemas/`: `trip_request.py` (TripRequest completo §3), `trip_plan.py` (TripPlan completo §6, bloques con `kind`: meal/activity/transfer/rest/flight/lodging), `events.py` (eventos SSE), `destination.py` (DestinationOption).
@@ -94,9 +96,9 @@ Al terminar: `git worktree remove ../travot-sN` y `git branch -d feature/…`.
 - [ ] `app/db/models.py` + Alembic con migración inicial: `trips`, `api_cache`, `api_usage(provider, period, count)`.
 - [ ] `app/main.py` con `GET /api/health` y test.
 - [ ] `docs/API.md` (contrato HTTP/SSE) y `docs/fixtures/trip_plan.example.json` + `destination_options.example.json` generados desde los schemas.
-- [ ] `frontend/` scaffold: Vite React TS + Tailwind + zod + react-router, proxy `/api` → 8000, sin pantallas.
+- [ ] ~~frontend scaffold~~ → pasa a S4 (zod, react-router, proxy `/api` → 8000).
 - [ ] `docker-compose.yml` (Postgres 16), `.env.example`, `.gitignore`.
-- [ ] Merge a `develop`, push, creación de los 4 worktrees.
+- [ ] PR a `develop` + merge. Luego cada máquina crea sus worktrees con `scripts/new-session.sh`.
 
 **Mientras tanto, el usuario:** crea el proyecto en Supabase (copiar la URL del *Session pooler*), saca llaves de SerpApi y DeepSeek, y llena `travot/.env` a partir de `.env.example`.
 
@@ -142,6 +144,8 @@ Al terminar: `git worktree remove ../travot-sN` y `git branch -d feature/…`.
 **Hecho cuando:** tests de API con `httpx.AsyncClient` y runner stub pasan; `curl -N` al stream muestra eventos.
 
 ### S4 — Frontend · `feature/s4-frontend` · `../travot-s4`
+**Sprint 0 (ya, mientras corre la Fase 0):** limpiar la plantilla de Vite, sistema visual (paleta, tipografía, tokens Tailwind v4 vía `@theme`), layout + footer con atribuciones, react-router con rutas (`/`, `/trip/:id`, `/t/:shareId`), wizard de 4 pasos con estado local, proxy `/api` → 8000 en `vite.config.ts`.
+
 **Sprint 1 (P0)**
 1. `src/lib/schemas.ts`: zod espejo de `TripRequest`/`TripPlan`/eventos (fuente: `backend/app/schemas` y `docs/fixtures`).
 2. Cliente API + SSE (`EventSource` para GET; `fetch` streaming para POST /messages). Modo `VITE_USE_MOCKS=true` que reproduce los fixtures con retrasos.

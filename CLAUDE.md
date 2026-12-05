@@ -60,10 +60,9 @@ npm run build && npm run lint                             # calidad frontend
 ```
 
 ## Git (gitflow lite — detalle en docs/PLAN.md §2)
-- `main` = producción (Render despliega desde aquí). `develop` = integración. Trabajo en `feature/<sN>-<slug>` desde `develop`.
-- El checkout principal (`travot/`) **siempre** está en `develop` y no se edita a mano: solo recibe merges.
-- Cada sesión trabaja en su worktree (`../travot-s1` … `../travot-s4`) y solo toca los archivos que le pertenecen (PLAN §6).
+- `main` = producción (solo `release/*` y `hotfix/*`). `develop` = integración. Trabajo en `feature/<sN>-<slug>` desde `origin/develop`.
+- Equipo en **varias máquinas**: la fuente de verdad es GitHub. Nadie hace push directo a `main` ni a `develop`; se integra con PR + merge commit (`gh pr create --base develop --fill && gh pr merge --merge`). Sin CI ni revisión obligatoria.
+- Cada sesión en su worktree (`scripts/new-session.sh sN` → `../travot-sN`) y solo toca sus archivos (PLAN §6). Una sesión = una máquina.
+- Antes de integrar: `git fetch origin && git rebase origin/develop` → tests/lint verdes → `git push --force-with-lease -u origin HEAD` → PR.
 - Conventional Commits en inglés con scope: `feat(tools)`, `feat(graph)`, `feat(api)`, `feat(web)`, `contract`, `chore`, `docs`, `fix`, `test`.
-- Antes de mergear: `git rebase develop` → tests/lint verdes → `git -C ../travot merge --no-ff <rama>`.
-- Cambios de contrato (`schemas/`, `tools/base.py`, `graph/runner.py` firma, `docs/API.md`): solo **aditivos**, en commit `contract: …` propio, mergeados de inmediato y anunciados.
-- Sin CI (decisión de velocidad): la disciplina de tests locales antes de mergear es obligatoria.
+- Cambios de contrato (`schemas/`, `tools/base.py`, firma de `graph/runner.py`, `docs/API.md`): solo **aditivos**, en commit `contract: …` propio, integrados de inmediato y anunciados.
