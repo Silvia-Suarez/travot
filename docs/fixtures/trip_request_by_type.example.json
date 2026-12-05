@@ -1,0 +1,52 @@
+{
+  "origin": {
+    "name": "Bogotá",
+    "country": "Colombia",
+    "country_code": "CO",
+    "admin1": "Bogotá D.C.",
+    "lat": 4.711,
+    "lon": -74.0721,
+    "timezone": "America/Bogota"
+  },
+  "currency": "COP",
+  "budget_total": 3000000.0,
+  "spending": "balanceado",
+  "dates": {
+    "mode": "fixed",
+    "departure_date": "2027-02-10",
+    "return_date": "2027-02-12"
+  },
+  "destination": {
+    "mode": "type",
+    "place_types": [
+      "playa",
+      "historico"
+    ],
+    "scope": "nacional"
+  },
+  "travelers": 2,
+  "lodging_types": [
+    "hotel",
+    "hostal"
+  ],
+  "allergens": [
+    "mariscos"
+  ],
+  "food": {
+    "likes": [
+      "comida local"
+    ],
+    "exclusions": [
+      "picante"
+    ]
+  },
+  "meals": {
+    "per_day": 3,
+    "duration_min": 60
+  },
+  "travel_styles": [
+    "turista",
+    "historico"
+  ],
+  "include_extras": true
+}

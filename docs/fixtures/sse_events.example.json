@@ -1,0 +1,482 @@
+[
+  {
+    "event": "progress",
+    "data": {
+      "step": "flights",
+      "message": "Buscando vuelos…",
+      "status": "started"
+    }
+  },
+  {
+    "event": "progress",
+    "data": {
+      "step": "flights",
+      "message": "Vuelos encontrados",
+      "status": "done"
+    }
+  },
+  {
+    "event": "warning",
+    "data": {
+      "message": "Los precios de comidas y actividades son estimaciones."
+    }
+  },
+  {
+    "event": "choose_destination",
+    "data": {
+      "options": [
+        {
+          "id": "opt-ctg",
+          "city": "Cartagena",
+          "country": "Colombia",
+          "country_code": "CO",
+          "lat": 10.391,
+          "lon": -75.4794,
+          "why": "Playa y ciudad amurallada histórica, vuelo directo desde Bogotá.",
+          "estimated_cost": 2400000.0,
+          "currency": "COP",
+          "approx_weather": "Cálido, 27-31 °C"
+        },
+        {
+          "id": "opt-smr",
+          "city": "Santa Marta",
+          "country": "Colombia",
+          "country_code": "CO",
+          "lat": 11.2408,
+          "lon": -74.199,
+          "why": "Playas del Tayrona y centro histórico.",
+          "estimated_cost": 2300000.0,
+          "currency": "COP",
+          "approx_weather": "Cálido, 28-32 °C"
+        },
+        {
+          "id": "opt-adz",
+          "city": "San Andrés",
+          "country": "Colombia",
+          "country_code": "CO",
+          "lat": 12.5847,
+          "lon": -81.7006,
+          "why": "Mar de siete colores y snorkel.",
+          "estimated_cost": 2900000.0,
+          "currency": "COP",
+          "approx_weather": "Cálido, 28-31 °C"
+        }
+      ]
+    }
+  },
+  {
+    "event": "result",
+    "data": {
+      "trip_id": "00000000-0000-0000-0000-000000000001",
+      "currency": "COP",
+      "travelers": 2,
+      "start_date": "2027-02-10",
+      "end_date": "2027-02-12",
+      "destination": {
+        "city": "Cartagena",
+        "country": "Colombia",
+        "country_code": "CO",
+        "lat": 10.391,
+        "lon": -75.4794,
+        "airports": [
+          {
+            "iata": "CTG",
+            "name": "Rafael Núñez International Airport",
+            "city": "Cartagena",
+            "distance_km": 6.0
+          }
+        ]
+      },
+      "flights": {
+        "outbound": {
+          "airline": "Avianca",
+          "flight_numbers": [
+            "AV9301"
+          ],
+          "departure_airport": "BOG",
+          "arrival_airport": "CTG",
+          "departure_time": "2027-02-10T13:00:00Z",
+          "arrival_time": "2027-02-10T14:35:00Z",
+          "duration_minutes": 95,
+          "stops": 0,
+          "price_total": 578000.0,
+          "currency": "COP",
+          "booking_url": "https://www.google.com/travel/flights?q=Flights+from+BOG+to+CTG+on+2027-02-10",
+          "is_international": false,
+          "source": "fake"
+        },
+        "inbound": {
+          "airline": "Avianca",
+          "flight_numbers": [
+            "AV9301"
+          ],
+          "departure_airport": "CTG",
+          "arrival_airport": "BOG",
+          "departure_time": "2027-02-12T20:00:00Z",
+          "arrival_time": "2027-02-12T21:35:00Z",
+          "duration_minutes": 95,
+          "stops": 0,
+          "price_total": 578000.0,
+          "currency": "COP",
+          "booking_url": "https://www.google.com/travel/flights?q=Flights+from+CTG+to+BOG+on+2027-02-12",
+          "is_international": false,
+          "source": "fake"
+        },
+        "search_url": "https://www.google.com/travel/flights?q=Flights+from+BOG+to+CTG+on+2027-02-10"
+      },
+      "lodging": {
+        "main": {
+          "name": "Hotel Caribe Centro",
+          "type": "hotel",
+          "rating": 4.5,
+          "reviews": 1200,
+          "price_per_night": 320000.0,
+          "price_total": 640000.0,
+          "currency": "COP",
+          "lat": 10.4236,
+          "lon": -75.5513,
+          "area": "Centro Histórico",
+          "check_in_time": "15:00",
+          "check_out_time": "12:00",
+          "booking_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2",
+          "thumbnail": null,
+          "source": "fake"
+        },
+        "alternatives": [
+          {
+            "name": "Hostal Getsemaní Vibes",
+            "type": "hostal",
+            "rating": 4.5,
+            "reviews": 1200,
+            "price_per_night": 130000.0,
+            "price_total": 260000.0,
+            "currency": "COP",
+            "lat": 10.4236,
+            "lon": -75.5513,
+            "area": "Centro Histórico",
+            "check_in_time": "15:00",
+            "check_out_time": "12:00",
+            "booking_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2",
+            "thumbnail": null,
+            "source": "fake"
+          }
+        ],
+        "search_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2"
+      },
+      "days": [
+        {
+          "day_number": 1,
+          "date": "2027-02-10",
+          "title": "Llegada y Centro Histórico",
+          "blocks": [
+            {
+              "start": "08:00",
+              "end": "09:35",
+              "kind": "flight",
+              "title": "Vuelo BOG → CTG",
+              "area": null,
+              "cost_estimate": 578000.0,
+              "cost_is_estimate": false,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "09:35",
+              "end": "10:30",
+              "kind": "transfer",
+              "title": "Traslado al hotel",
+              "area": "Centro Histórico",
+              "cost_estimate": 30000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "12:00",
+              "end": "13:00",
+              "kind": "meal",
+              "title": "Almuerzo: arroz con coco",
+              "area": "Centro Histórico",
+              "cost_estimate": 70000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "15:00",
+              "end": "15:30",
+              "kind": "lodging",
+              "title": "Check-in en el hotel",
+              "area": "Centro Histórico",
+              "cost_estimate": 0.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "16:00",
+              "end": "18:00",
+              "kind": "activity",
+              "title": "Paseo por la ciudad amurallada",
+              "area": "Centro Histórico",
+              "cost_estimate": 0.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "19:00",
+              "end": "20:00",
+              "kind": "meal",
+              "title": "Cena en Getsemaní",
+              "area": "Getsemaní",
+              "cost_estimate": 80000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": [
+                "Contiene o puede contener mariscos: confirma con el restaurante."
+              ]
+            }
+          ]
+        },
+        {
+          "day_number": 2,
+          "date": "2027-02-11",
+          "title": "Castillo y Getsemaní",
+          "blocks": [
+            {
+              "start": "08:00",
+              "end": "09:00",
+              "kind": "meal",
+              "title": "Desayuno",
+              "area": null,
+              "cost_estimate": 50000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "10:00",
+              "end": "12:30",
+              "kind": "activity",
+              "title": "Castillo San Felipe",
+              "area": "San Felipe",
+              "cost_estimate": 140000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "13:00",
+              "end": "14:00",
+              "kind": "meal",
+              "title": "Almuerzo",
+              "area": null,
+              "cost_estimate": 70000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "14:00",
+              "end": "16:00",
+              "kind": "rest",
+              "title": "Descanso en el hotel",
+              "area": null,
+              "cost_estimate": 0.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "17:00",
+              "end": "19:00",
+              "kind": "activity",
+              "title": "Atardecer en Getsemaní",
+              "area": "Getsemaní",
+              "cost_estimate": 0.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "19:30",
+              "end": "20:30",
+              "kind": "meal",
+              "title": "Cena",
+              "area": null,
+              "cost_estimate": 80000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            }
+          ]
+        },
+        {
+          "day_number": 3,
+          "date": "2027-02-12",
+          "title": "Playa y regreso",
+          "blocks": [
+            {
+              "start": "08:00",
+              "end": "09:00",
+              "kind": "meal",
+              "title": "Desayuno",
+              "area": null,
+              "cost_estimate": 50000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "09:30",
+              "end": "11:30",
+              "kind": "activity",
+              "title": "Mañana de playa en Bocagrande",
+              "area": "Bocagrande",
+              "cost_estimate": 60000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "12:00",
+              "end": "12:30",
+              "kind": "lodging",
+              "title": "Check-out",
+              "area": null,
+              "cost_estimate": 0.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "12:30",
+              "end": "13:30",
+              "kind": "meal",
+              "title": "Almuerzo",
+              "area": null,
+              "cost_estimate": 70000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "14:00",
+              "end": "15:00",
+              "kind": "transfer",
+              "title": "Traslado al aeropuerto",
+              "area": null,
+              "cost_estimate": 30000.0,
+              "cost_is_estimate": true,
+              "note": null,
+              "warnings": []
+            },
+            {
+              "start": "20:00",
+              "end": "21:35",
+              "kind": "flight",
+              "title": "Vuelo CTG → BOG",
+              "area": null,
+              "cost_estimate": 0.0,
+              "cost_is_estimate": false,
+              "note": null,
+              "warnings": []
+            }
+          ]
+        }
+      ],
+      "budget": {
+        "currency": "COP",
+        "budget_total": 3000000.0,
+        "lines": [
+          {
+            "category": "flights",
+            "amount": 1156000.0,
+            "is_estimate": false
+          },
+          {
+            "category": "lodging",
+            "amount": 640000.0,
+            "is_estimate": false
+          },
+          {
+            "category": "food",
+            "amount": 500000.0,
+            "is_estimate": true
+          },
+          {
+            "category": "activities",
+            "amount": 200000.0,
+            "is_estimate": true
+          },
+          {
+            "category": "local_transport",
+            "amount": 60000.0,
+            "is_estimate": true
+          }
+        ],
+        "total": 2556000.0,
+        "difference": 444000.0,
+        "over_budget": false,
+        "usage_ratio": 0.852
+      },
+      "extras": [
+        {
+          "id": "ex-islas",
+          "name": "Tour a Islas del Rosario",
+          "why": "Día de playa en aguas cristalinas.",
+          "cost_estimate": 250000.0,
+          "suggested_day": 3,
+          "added": false
+        },
+        {
+          "id": "ex-chiva",
+          "name": "Chiva rumbera nocturna",
+          "why": "Plan de ambiente local.",
+          "cost_estimate": 90000.0,
+          "suggested_day": 2,
+          "added": false
+        },
+        {
+          "id": "ex-volcan",
+          "name": "Volcán del Totumo",
+          "why": "Baño de lodo, experiencia única.",
+          "cost_estimate": 120000.0,
+          "suggested_day": 2,
+          "added": false
+        }
+      ],
+      "warnings": [
+        {
+          "kind": "allergen",
+          "message": "Alergia a mariscos: la cena del día 1 puede contenerlos, verifica."
+        },
+        {
+          "kind": "estimate",
+          "message": "Comidas y actividades son estimaciones."
+        }
+      ],
+      "sources": [
+        {
+          "field": "flights",
+          "tool": "fake",
+          "fetched_at": "2026-12-01T12:00:00Z",
+          "from_cache": false
+        },
+        {
+          "field": "lodging",
+          "tool": "fake",
+          "fetched_at": "2026-12-01T12:00:00Z",
+          "from_cache": true
+        }
+      ],
+      "weather_summary": "Cálido y húmedo, 27-31 °C, lluvias aisladas por la tarde.",
+      "generated_at": "2026-12-01T12:00:00Z"
+    }
+  },
+  {
+    "event": "done",
+    "data": {}
+  }
+]

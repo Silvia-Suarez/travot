@@ -1,0 +1,366 @@
+{
+  "$defs": {
+    "CityRef": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "country": {
+          "title": "Country",
+          "type": "string"
+        },
+        "country_code": {
+          "title": "Country Code",
+          "type": "string"
+        },
+        "admin1": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Admin1"
+        },
+        "lat": {
+          "title": "Lat",
+          "type": "number"
+        },
+        "lon": {
+          "title": "Lon",
+          "type": "number"
+        },
+        "timezone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Timezone"
+        }
+      },
+      "required": [
+        "name",
+        "country",
+        "country_code",
+        "lat",
+        "lon"
+      ],
+      "title": "CityRef",
+      "type": "object"
+    },
+    "DestinationByType": {
+      "properties": {
+        "mode": {
+          "const": "type",
+          "default": "type",
+          "title": "Mode",
+          "type": "string"
+        },
+        "place_types": {
+          "items": {
+            "enum": [
+              "playa",
+              "montana",
+              "ciudad",
+              "naturaleza",
+              "nieve",
+              "pueblo",
+              "historico"
+            ],
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Place Types",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "nacional",
+                "internacional",
+                "continente"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        }
+      },
+      "required": [
+        "place_types"
+      ],
+      "title": "DestinationByType",
+      "type": "object"
+    },
+    "FixedDates": {
+      "properties": {
+        "mode": {
+          "const": "fixed",
+          "default": "fixed",
+          "title": "Mode",
+          "type": "string"
+        },
+        "departure_date": {
+          "format": "date",
+          "title": "Departure Date",
+          "type": "string"
+        },
+        "return_date": {
+          "format": "date",
+          "title": "Return Date",
+          "type": "string"
+        }
+      },
+      "required": [
+        "departure_date",
+        "return_date"
+      ],
+      "title": "FixedDates",
+      "type": "object"
+    },
+    "FixedDestination": {
+      "properties": {
+        "mode": {
+          "const": "fixed",
+          "default": "fixed",
+          "title": "Mode",
+          "type": "string"
+        },
+        "cities": {
+          "items": {
+            "$ref": "#/$defs/CityRef"
+          },
+          "minItems": 1,
+          "title": "Cities",
+          "type": "array"
+        }
+      },
+      "required": [
+        "cities"
+      ],
+      "title": "FixedDestination",
+      "type": "object"
+    },
+    "FlexibleDates": {
+      "properties": {
+        "mode": {
+          "const": "flexible",
+          "default": "flexible",
+          "title": "Mode",
+          "type": "string"
+        },
+        "window_start": {
+          "format": "date",
+          "title": "Window Start",
+          "type": "string"
+        },
+        "window_end": {
+          "format": "date",
+          "title": "Window End",
+          "type": "string"
+        },
+        "duration_days": {
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Duration Days",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "window_start",
+        "window_end",
+        "duration_days"
+      ],
+      "title": "FlexibleDates",
+      "type": "object"
+    },
+    "FoodPreferences": {
+      "properties": {
+        "likes": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Likes",
+          "type": "array"
+        },
+        "exclusions": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclusions",
+          "type": "array"
+        }
+      },
+      "title": "FoodPreferences",
+      "type": "object"
+    },
+    "MealPlan": {
+      "properties": {
+        "per_day": {
+          "default": 3,
+          "maximum": 6,
+          "minimum": 1,
+          "title": "Per Day",
+          "type": "integer"
+        },
+        "duration_min": {
+          "default": 60,
+          "enum": [
+            15,
+            30,
+            45,
+            60,
+            90
+          ],
+          "title": "Duration Min",
+          "type": "integer"
+        }
+      },
+      "title": "MealPlan",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "origin": {
+      "$ref": "#/$defs/CityRef"
+    },
+    "currency": {
+      "default": "COP",
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "type": "string"
+    },
+    "budget_total": {
+      "exclusiveMinimum": 0,
+      "title": "Budget Total",
+      "type": "number"
+    },
+    "spending": {
+      "enum": [
+        "economico",
+        "balanceado",
+        "premium"
+      ],
+      "title": "Spending",
+      "type": "string"
+    },
+    "dates": {
+      "discriminator": {
+        "mapping": {
+          "fixed": "#/$defs/FixedDates",
+          "flexible": "#/$defs/FlexibleDates"
+        },
+        "propertyName": "mode"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FixedDates"
+        },
+        {
+          "$ref": "#/$defs/FlexibleDates"
+        }
+      ],
+      "title": "Dates"
+    },
+    "destination": {
+      "discriminator": {
+        "mapping": {
+          "fixed": "#/$defs/FixedDestination",
+          "type": "#/$defs/DestinationByType"
+        },
+        "propertyName": "mode"
+      },
+      "oneOf": [
+        {
+          "$ref": "#/$defs/FixedDestination"
+        },
+        {
+          "$ref": "#/$defs/DestinationByType"
+        }
+      ],
+      "title": "Destination"
+    },
+    "travelers": {
+      "maximum": 9,
+      "minimum": 1,
+      "title": "Travelers",
+      "type": "integer"
+    },
+    "lodging_types": {
+      "items": {
+        "enum": [
+          "all_inclusive",
+          "hotel",
+          "hostal",
+          "alquiler_vacacional"
+        ],
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Lodging Types",
+      "type": "array"
+    },
+    "allergens": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Allergens",
+      "type": "array"
+    },
+    "food": {
+      "$ref": "#/$defs/FoodPreferences"
+    },
+    "meals": {
+      "$ref": "#/$defs/MealPlan"
+    },
+    "travel_styles": {
+      "items": {
+        "enum": [
+          "tranquilo",
+          "aventurero",
+          "turista",
+          "historico"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Travel Styles",
+      "type": "array"
+    },
+    "include_extras": {
+      "default": false,
+      "title": "Include Extras",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "origin",
+    "budget_total",
+    "spending",
+    "dates",
+    "destination",
+    "travelers",
+    "lodging_types",
+    "travel_styles"
+  ],
+  "title": "TripRequest",
+  "type": "object"
+}

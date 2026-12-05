@@ -11,6 +11,12 @@
 - D-G-5 · 2026-12-05 · `api_usage` usa columna `period` (`YYYY-MM` y `YYYY-MM-DDTHH`) en vez de `month`. · Permite controlar el límite horario de SerpApi (50/h) con la misma tabla.
 - D-G-6 · 2026-12-05 · `TOOLS_MODE=fake|real` y runner stub del grafo. · Permite que API y frontend avancen sin esperar a tools y grafo.
 - D-G-7 · 2026-12-05 · Las sesiones no esperan aprobación entre entregables; reportan al mergear. · Prioridad de velocidad del usuario (el prompt maestro pedía visto bueno por fase).
+- D-G-9 · 2026-12-05 · Backend fijado en Python 3.12 (`.python-version`, `requires-python >=3.12,<3.13`). · El Python del sistema es 3.15 y las dependencias (langgraph, etc.) no están garantizadas ahí; CLAUDE.md dice 3.11+.
+- D-G-10 · 2026-12-05 · Contrato: valores de enums en ASCII (`montana`, `historico`, `economico`); los acentos solo en etiquetas de UI. Campos en inglés, textos al usuario en español. · Evita problemas de serialización/zod.
+- D-G-11 · 2026-12-05 · El evento SSE `result` envía el `TripPlan` directamente como `data`; el resto envía el payload sin `type`. `ProgressEvent.step` agrega `destinations`. · Ver `to_sse` en `app/schemas/events.py`.
+- D-G-12 · 2026-12-05 · `POST .../extras/{id}/add` responde SSE con los mismos eventos que `messages`. · Un solo manejador de stream en el frontend.
+- D-G-13 · 2026-12-05 · `TripRunner` expone métodos async generator; `get_runner()` devuelve un singleton `StubRunner` (estado en memoria) con `RUNNER_MODE=stub`. Fixtures y JSON Schemas se generan con `uv run python -m scripts.export_fixtures` en `docs/fixtures/`. · Los schemas Pydantic son la fuente; el frontend los replica en zod.
+- Todas las dependencias solicitadas resolvieron sin problema (ninguna descartada).
 
 ## S1 — Tools
 
