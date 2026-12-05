@@ -123,4 +123,25 @@ def get_runner() -> TripRunner:
         if _runner is None:
             _runner = StubRunner()
         return _runner
-    raise NotImplementedError("TODO(s2)")
+    if _runner is not None:  # graph mode: created by get_runner_async() (needs an async pool)
+        return _runner
+    raise RuntimeError("RUNNER_MODE=graph: await get_runner_async() once at startup (S3 lifespan)")
+
+
+async def get_runner_async() -> TripRunner:
+    """Graph mode: lazily builds GraphRunner with the Postgres checkpointer (async pool).
+
+    S3: call `await get_runner_async()` in the FastAPI lifespan; afterwards get_runner() works.
+    """
+    global _runner
+    if get_settings().RUNNER_MODE == "stub" or _runner is not None:
+        return get_runner()
+    from app.graph.checkpoint import get_postgres_checkpointer
+    from app.graph.graph_runner import GraphRunner
+    from app.llm.factory import get_structured_llm
+    from app.tools.registry import get_tools
+
+    _runner = GraphRunner(
+        tools=get_tools(), llm=get_structured_llm(), checkpointer=await get_postgres_checkpointer()
+    )
+    return _runner
