@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, sans-serif;
+  --font-display: "Syne", ui-sans-serif, sans-serif;
+
+  --color-ink: #1c2430;
+  --color-ink-muted: #5b6675;
+  --color-paper: #f3f6f8;
+  --color-paper-raised: #ffffff;
+  --color-line: #d5dee7;
+  --color-accent: #0e7c86;
+  --color-accent-soft: #d7eef0;
+  --color-accent-deep: #0a5c64;
+  --color-warm: #f4ebe3;
+  --color-danger: #b42318;
+
+  --shadow-soft: 0 10px 30px -18px rgb(28 36 48 / 0.28);
+  --animate-fade-up: fade-up 420ms ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #dff3f4 0%, transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, var(--color-warm) 0%, transparent 50%),
+      var(--color-paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    color: var(--color-ink);
+  }
+
+  a {
+    color: var(--color-accent-deep);
+  }
+
+  a:hover {
+    color: var(--color-accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
