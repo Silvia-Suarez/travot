@@ -11,7 +11,8 @@ import {
   type TripRequest,
 } from './schemas'
 
-const useMocks = import.meta.env.VITE_USE_MOCKS !== 'false'
+// Checkpoint: real API by default. Opt into fixtures with VITE_USE_MOCKS=true.
+const useMocks = import.meta.env.VITE_USE_MOCKS === 'true'
 
 export type ApiError = {
   code: string
