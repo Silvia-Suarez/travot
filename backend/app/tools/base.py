@@ -36,6 +36,8 @@ class FlightQuery(BaseModel):
     travelers: int
     currency: str
     prefer_direct: bool = False
+    # False = never fall back to SerpApi (paid quota); used by flexible-date exploration.
+    allow_paid_fallback: bool = True
 
 
 class LodgingQuery(BaseModel):
