@@ -1,4 +1,6 @@
-/** Local wizard state for Sprint 0. Zod mirrors land in Sprint 1. */
+import type { CityRef } from './schemas'
+
+/** Local wizard state. Payload validation uses zod TripRequest. */
 
 export type DestinationMode = 'fixed' | 'type'
 export type DateMode = 'fixed' | 'flexible'
@@ -20,6 +22,7 @@ export type PlaceType =
 
 export type TripFormState = {
   origin: string
+  originCity: CityRef | null
   currency: string
   budget: number
   spendPreference: SpendPreference
@@ -31,6 +34,7 @@ export type TripFormState = {
   flexibleDurationDays: number
   destinationMode: DestinationMode
   destinations: string
+  destinationCities: CityRef[]
   placeTypes: PlaceType[]
   placeScope: 'nacional' | 'internacional' | 'continente' | ''
   people: number
@@ -46,6 +50,7 @@ export type TripFormState = {
 
 export const initialTripForm: TripFormState = {
   origin: '',
+  originCity: null,
   currency: 'COP',
   budget: 3_000_000,
   spendPreference: 'balanceado',
@@ -57,6 +62,7 @@ export const initialTripForm: TripFormState = {
   flexibleDurationDays: 5,
   destinationMode: 'fixed',
   destinations: '',
+  destinationCities: [],
   placeTypes: [],
   placeScope: '',
   people: 2,
