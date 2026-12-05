@@ -34,10 +34,11 @@ def create_app(
 
         pool = await open_pool()
         app.state.trip_repo = PostgresTripRepo(pool)
-        if settings.RUNNER_MODE == "graph":
-            from app.db.checkpointer import setup_checkpointer
+        if app.state.runner is None and settings.RUNNER_MODE == "graph":
+            from app.graph.runner import get_runner_async
 
-            await setup_checkpointer()
+            # Builds GraphRunner + AsyncPostgresSaver (S2) and runs checkpointer setup().
+            app.state.runner = await get_runner_async()
         try:
             yield
         finally:
