@@ -23,7 +23,7 @@ from app.services.cache import Cache, utcnow
 from app.services.quota import SERPAPI, Quota
 from app.tools._common import MAX_RESULTS, Clock
 from app.tools.airports import is_international
-from app.tools.base import FlightQuery, ToolResult
+from app.tools.base import BookingOption, FlightQuery, ToolResult
 from app.tools.links import flight_search_url
 from app.tools.serpapi import SerpApiError, serpapi_search
 
@@ -36,6 +36,9 @@ WARN_FREE_ONLY = "La búsqueda gratuita de vuelos no devolvió resultados; usa e
 WARN_NO_QUOTA = (
     "Alcanzamos el límite de búsquedas de vuelos por ahora; usa el enlace de búsqueda "
     "prellenado para ver precios actualizados."
+)
+WARN_NO_BOOKING = (
+    "No pudimos traer las opciones de reserva ahora; usa el enlace del vuelo para reservar."
 )
 WARN_PROVIDER_ERROR = "El proveedor de vuelos no respondió; usa el enlace de búsqueda prellenado."
 
@@ -191,6 +194,7 @@ def parse_serpapi_flights(data: dict[str, Any], q: FlightQuery) -> list[FlightOp
                 booking_url=fallback,
                 is_international=intl,
                 source="serpapi",
+                booking_token=item.get("booking_token"),
             )
         )
     return out
@@ -270,3 +274,73 @@ class FlightsTool:
             },
         )
         return self._result(_rank(options, query.prefer_direct), source)
+
+    async def flight_booking_options(
+        self, booking_token: str, currency: str
+    ) -> ToolResult[list[BookingOption]]:
+        """On explicit user click only: 1 SerpApi search (cached 6 h)."""
+        params = {"booking_token": booking_token, "currency": currency}
+        cached = await self.cache.get("flight_booking", params)
+        if cached is not None:
+            return ToolResult[list[BookingOption]](
+                data=[BookingOption.model_validate(o) for o in cached["options"]],
+                source="serpapi",
+                fetched_at=datetime.fromisoformat(cached["fetched_at"]),
+                from_cache=True,
+            )
+
+        def degraded() -> ToolResult[list[BookingOption]]:
+            return ToolResult[list[BookingOption]](
+                data=[],
+                source="link",
+                fetched_at=self.clock(),
+                degraded=True,
+                warning=WARN_NO_BOOKING,
+            )
+
+        if not self.serpapi_key or not await self.quota.try_acquire(SERPAPI):
+            return degraded()
+        try:
+            data = await serpapi_search(
+                self.client,
+                self.serpapi_key,
+                {**params, "engine": "google_flights", "hl": "es"},
+            )
+        except SerpApiError as exc:
+            logger.warning("SerpApi booking options failed: %s", exc)
+            return degraded()
+        options = parse_booking_options(data, currency)
+        if not options:
+            return degraded()
+        fetched_at = self.clock()
+        await self.cache.set(
+            "flight_booking",
+            params,
+            {
+                "fetched_at": fetched_at.isoformat(),
+                "options": [o.model_dump(mode="json") for o in options],
+            },
+        )
+        return ToolResult[list[BookingOption]](
+            data=options, source="serpapi", fetched_at=fetched_at
+        )
+
+
+def parse_booking_options(data: dict[str, Any], currency: str) -> list[BookingOption]:
+    out: list[BookingOption] = []
+    for item in data.get("booking_options") or []:
+        part = item.get("together") or item.get("departing")
+        if not part or not part.get("book_with"):
+            continue
+        req = part.get("booking_request") or {}
+        price = part.get("price")
+        out.append(
+            BookingOption(
+                book_with=part["book_with"],
+                price=float(price) if isinstance(price, int | float) else None,
+                currency=currency,
+                url=req.get("url"),
+                post_data=req.get("post_data"),
+            )
+        )
+    return out[:MAX_RESULTS]

@@ -26,6 +26,7 @@ WARN_NO_QUOTA = (
     "prellenado para ver opciones y precios."
 )
 WARN_PROVIDER_ERROR = "El proveedor de hospedaje no respondió; usa el enlace de búsqueda."
+WARN_NO_DETAILS = "No pudimos traer la ficha del hospedaje ahora; usa su enlace."
 WARN_NO_RESULTS = "No encontramos hospedaje con estos filtros; usa el enlace de búsqueda."
 
 # Google Hotels sort_by: 3 = lowest price, 8 = highest rating.
@@ -89,40 +90,41 @@ def _lodging_type(raw: str | None, q: LodgingQuery) -> str:
     return types[0] if len(types) == 1 else "hotel"
 
 
-def parse_serpapi_hotels(data: dict[str, Any], q: LodgingQuery) -> list[LodgingOption]:
-    fallback = hotel_search_url(q.query, q.check_in, q.check_out, q.travelers, q.currency)
+def _to_option(p: dict[str, Any], q: LodgingQuery) -> LodgingOption | None:
+    name = p.get("name")
+    if not name:
+        return None
     nights = max((q.check_out - q.check_in).days, 1)
-    out: list[LodgingOption] = []
-    for p in data.get("properties") or []:
-        name = p.get("name")
-        if not name:
-            continue
-        per_night = (p.get("rate_per_night") or {}).get("extracted_lowest")
-        total = (p.get("total_rate") or {}).get("extracted_lowest")
-        if total is None and per_night is not None:
-            total = per_night * nights
-        gps = p.get("gps_coordinates") or {}
-        images = p.get("images") or []
-        out.append(
-            LodgingOption(
-                name=name,
-                type=_lodging_type(p.get("type"), q),
-                rating=p.get("overall_rating"),
-                reviews=p.get("reviews"),
-                price_per_night=float(per_night) if per_night is not None else None,
-                price_total=float(total) if total is not None else None,
-                currency=q.currency,
-                lat=gps.get("latitude"),
-                lon=gps.get("longitude"),
-                area=None,
-                check_in_time=_to_24h(p.get("check_in_time"), "15:00"),
-                check_out_time=_to_24h(p.get("check_out_time"), "12:00"),
-                booking_url=p.get("link") or fallback,
-                thumbnail=images[0].get("thumbnail") if images else None,
-                source="serpapi",
-            )
-        )
-    return out
+    per_night = (p.get("rate_per_night") or {}).get("extracted_lowest")
+    total = (p.get("total_rate") or {}).get("extracted_lowest")
+    if total is None and per_night is not None:
+        total = per_night * nights
+    gps = p.get("gps_coordinates") or {}
+    images = p.get("images") or []
+    return LodgingOption(
+        name=name,
+        type=_lodging_type(p.get("type"), q),
+        rating=p.get("overall_rating"),
+        reviews=p.get("reviews"),
+        price_per_night=float(per_night) if per_night is not None else None,
+        price_total=float(total) if total is not None else None,
+        currency=q.currency,
+        lat=gps.get("latitude"),
+        lon=gps.get("longitude"),
+        area=p.get("address"),
+        check_in_time=_to_24h(p.get("check_in_time"), "15:00"),
+        check_out_time=_to_24h(p.get("check_out_time"), "12:00"),
+        booking_url=p.get("link")
+        or hotel_search_url(q.query, q.check_in, q.check_out, q.travelers, q.currency),
+        thumbnail=images[0].get("thumbnail") if images else None,
+        source="serpapi",
+        property_token=p.get("property_token"),
+    )
+
+
+def parse_serpapi_hotels(data: dict[str, Any], q: LodgingQuery) -> list[LodgingOption]:
+    options = (_to_option(p, q) for p in data.get("properties") or [])
+    return [o for o in options if o is not None]
 
 
 class HotelsTool:
@@ -186,3 +188,55 @@ class HotelsTool:
         return ToolResult[list[LodgingOption]](
             data=options, source="serpapi", fetched_at=fetched_at
         )
+
+    async def lodging_details(
+        self, property_token: str, query: LodgingQuery
+    ) -> ToolResult[LodgingOption]:
+        """On explicit user click only: 1 SerpApi search (cached 6 h)."""
+        params = {
+            "engine": "google_hotels",
+            "property_token": property_token,
+            "check_in_date": query.check_in.isoformat(),
+            "check_out_date": query.check_out.isoformat(),
+            "adults": query.travelers,
+            "currency": query.currency,
+            "hl": "es",
+        }
+        cached = await self.cache.get("hotel_details", params)
+        if cached is not None:
+            return ToolResult[LodgingOption](
+                data=LodgingOption.model_validate(cached["option"]),
+                source="serpapi",
+                fetched_at=datetime.fromisoformat(cached["fetched_at"]),
+                from_cache=True,
+            )
+
+        def degraded() -> ToolResult[LodgingOption]:
+            return ToolResult[LodgingOption](
+                data=None,
+                source="link",
+                fetched_at=self.clock(),
+                degraded=True,
+                warning=WARN_NO_DETAILS,
+                fallback_url=hotel_search_url(
+                    query.query, query.check_in, query.check_out, query.travelers, query.currency
+                ),
+            )
+
+        if not self.serpapi_key or not await self.quota.try_acquire(SERPAPI):
+            return degraded()
+        try:
+            data = await serpapi_search(self.client, self.serpapi_key, params)
+        except SerpApiError as exc:
+            logger.warning("SerpApi hotel details failed: %s", exc)
+            return degraded()
+        option = _to_option({"property_token": property_token, **data}, query)
+        if option is None:
+            return degraded()
+        fetched_at = self.clock()
+        await self.cache.set(
+            "hotel_details",
+            params,
+            {"fetched_at": fetched_at.isoformat(), "option": option.model_dump(mode="json")},
+        )
+        return ToolResult[LodgingOption](data=option, source="serpapi", fetched_at=fetched_at)

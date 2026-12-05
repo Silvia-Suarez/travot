@@ -15,6 +15,7 @@ from app.tools._common import make_http_client
 from app.tools.airports import AirportsTool
 from app.tools.base import (
     Airport,
+    BookingOption,
     FlightQuery,
     LodgingQuery,
     Place,
@@ -30,6 +31,7 @@ from app.tools.flights import FlightsTool
 from app.tools.geocoding import GeocodingTool
 from app.tools.hotels import HotelsTool
 from app.tools.weather import WeatherTool
+from app.tools.web_search import WebSearchTool
 
 
 class LazyPool:
@@ -80,6 +82,13 @@ class RealTools:
         self._hotels = HotelsTool(self.cache, self.quota, self.client, key, clock=clock)
         self._currency = CurrencyTool(self.cache, self.client, clock=clock)
         self._weather = WeatherTool(self.cache, self.client, clock=clock)
+        self._web = WebSearchTool(
+            self.cache,
+            self.client,
+            settings.DEEPSEEK_API_KEY,
+            base_url=settings.DEEPSEEK_BASE_URL,
+            clock=clock,
+        )
 
     async def geocode(self, q: str, count: int = 5) -> list[Place]:
         return await self._geo.geocode(q, count)
@@ -102,10 +111,17 @@ class RealTools:
         return await self._weather.get_weather(lat, lon, start, end)
 
     async def web_search(self, query: str) -> ToolResult[list[SearchSnippet]]:
-        # TODO(s1): Sprint 2 web search tool.
-        return ToolResult[list[SearchSnippet]](
-            data=[], source="none", fetched_at=self.clock(), degraded=True
-        )
+        return await self._web.web_search(query)
+
+    async def flight_booking_options(
+        self, booking_token: str, currency: str
+    ) -> ToolResult[list[BookingOption]]:
+        return await self._flights.flight_booking_options(booking_token, currency)
+
+    async def lodging_details(
+        self, property_token: str, query: LodgingQuery
+    ) -> ToolResult[LodgingOption]:
+        return await self._hotels.lodging_details(property_token, query)
 
     def flight_search_url(
         self,

@@ -6,6 +6,7 @@ from urllib.parse import quote_plus
 from app.schemas.trip_plan import FlightOption, LodgingOption
 from app.tools.base import (
     Airport,
+    BookingOption,
     FlightQuery,
     LodgingQuery,
     Place,
@@ -167,6 +168,26 @@ class FakeTools:
             )
         ]
         return ToolResult(data=items, source="fake", fetched_at=FETCHED_AT)
+
+    async def flight_booking_options(
+        self, booking_token: str, currency: str
+    ) -> ToolResult[list[BookingOption]]:
+        items = [
+            BookingOption(
+                book_with="Avianca",
+                price=289_000.0,
+                currency=currency,
+                url="https://www.google.com/travel/clk/f",
+                post_data="u=fake",
+            )
+        ]
+        return ToolResult(data=items, source="fake", fetched_at=FETCHED_AT)
+
+    async def lodging_details(
+        self, property_token: str, query: LodgingQuery
+    ) -> ToolResult[LodgingOption]:
+        result = await self.search_lodging(query)
+        return ToolResult(data=result.data[0], source="fake", fetched_at=FETCHED_AT)
 
     def flight_search_url(
         self,
