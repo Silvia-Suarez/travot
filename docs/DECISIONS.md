@@ -19,6 +19,14 @@
 - Todas las dependencias solicitadas resolvieron sin problema (ninguna descartada).
 
 ## S1 — Tools
+- D-S1-1 · 2026-12-05 · Caché también para clima (3 h) y búsqueda web (24 h), además de vuelos/hoteles 6 h, tasas 24 h y geocodificación 30 d. Nunca se cachean resultados vacíos ni fallidos. Si la DB falla, el caché se omite sin romper la búsqueda. · Costo y robustez.
+- D-S1-2 · 2026-12-05 · La cuota SerpApi se cuenta **antes** de llamar (un fallo también cuenta) y, si no se puede leer `api_usage`, se asume sin cuota (degrada a enlace). Topes efectivos = floor(límite × `QUOTA_DEGRADE_RATIO`): 225/mes y 45/h. · Conservador con el gasto.
+- D-S1-3 · 2026-12-05 · `prefer_direct` no filtra la búsqueda (evita resultados vacíos que forzarían SerpApi); solo ordena los directos primero. Se cachean hasta 20 opciones y se devuelven 5. · Costo.
+- D-S1-4 · 2026-12-05 · Doc de SerpApi Google Flights: la respuesta **no** incluye URL de resultados de Google Flights; `booking_request.url` solo sale de `booking_options` (búsqueda extra). Por eso `booking_url` de vuelos = enlace `tfs` de fast-flights o, con SerpApi, el enlace prellenado. fast-flights no entrega números de vuelo (`flight_numbers=[]`). · Regla "nunca inventar enlaces".
+- D-S1-5 · 2026-12-05 · Precio de vuelos de fast-flights/SerpApi se trata como total para todos los pasajeros (así lo muestra Google Flights). Hoteles: `total_rate.extracted_lowest` o, si falta, tarifa por noche × noches. · Pendiente confirmar con datos reales con >1 pasajero.
+- D-S1-6 · 2026-12-05 · Google Hotels: una sola búsqueda por llamada. Solo `alquiler_vacacional` → `vacation_rentals=true`; `hostal`/`all_inclusive` únicos → se añade "hostal"/"todo incluido" al texto; gasto: económico → `sort_by=3`, balanceado → `rating=8`, premium → `sort_by=8`. Los resultados de búsqueda no traen `hotel_class`. · Costo (máx. 1 búsqueda de hoteles).
+- D-S1-7 · 2026-12-05 · Las tools reales usan un pool psycopg propio (perezoso, `DATABASE_URL`) para `api_cache`/`api_usage`, sin depender de `app/db` (S3). · Evita bloqueo entre sesiones.
+- D-S1-8 · 2026-12-05 · Clima: pronóstico Open-Meteo solo si el viaje empieza en ≤14 días (fin recortado a hoy+15); si no, `approximate=True` sin llamada de red. · Requisitos §clima.
 
 ## S2 — Agente
 
