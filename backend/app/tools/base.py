@@ -70,6 +70,17 @@ class SearchSnippet(BaseModel):
     snippet: str
 
 
+class BookingOption(BaseModel):
+    """One seller for a flight (SerpApi booking_options). If `post_data` is set, the client
+    must POST it to `url` (form submit); otherwise a plain GET link."""
+
+    book_with: str
+    price: float | None = None
+    currency: str
+    url: str | None = None
+    post_data: str | None = None
+
+
 class ToolResult[T](BaseModel):
     data: T | None = None
     source: str
@@ -126,3 +137,16 @@ class Tools(Protocol):
     def hotel_search_url(self, query: str, check_in: date, check_out: date, travelers: int) -> str:
         """Prefilled hotel search URL (no cost, no network)."""
         ...
+
+
+@runtime_checkable
+class OnDemandTools(Protocol):
+    """Extra SerpApi lookups, ONLY on explicit user click (each costs 1 search)."""
+
+    async def flight_booking_options(
+        self, booking_token: str, currency: str
+    ) -> ToolResult[list[BookingOption]]: ...
+
+    async def lodging_details(
+        self, property_token: str, query: LodgingQuery
+    ) -> ToolResult[LodgingOption]: ...

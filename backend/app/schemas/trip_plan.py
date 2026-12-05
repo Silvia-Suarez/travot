@@ -37,6 +37,8 @@ class FlightOption(BaseModel):
     booking_url: str | None = None
     is_international: bool
     source: str
+    # SerpApi token to fetch booking options on demand (only when the user asks).
+    booking_token: str | None = None
 
 
 class FlightsSection(BaseModel):
@@ -61,6 +63,8 @@ class LodgingOption(BaseModel):
     booking_url: str | None = None
     thumbnail: str | None = None
     source: str
+    # SerpApi token to fetch the property details on demand (only when the user asks).
+    property_token: str | None = None
 
 
 class LodgingSection(BaseModel):

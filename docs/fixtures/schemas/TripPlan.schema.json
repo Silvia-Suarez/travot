@@ -391,6 +391,18 @@
         "source": {
           "title": "Source",
           "type": "string"
+        },
+        "booking_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Booking Token"
         }
       },
       "required": [
@@ -583,6 +595,18 @@
         "source": {
           "title": "Source",
           "type": "string"
+        },
+        "property_token": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Property Token"
         }
       },
       "required": [
