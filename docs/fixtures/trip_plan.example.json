@@ -35,7 +35,8 @@
       "currency": "COP",
       "booking_url": "https://www.google.com/travel/flights?q=Flights+from+BOG+to+CTG+on+2027-02-10",
       "is_international": false,
-      "source": "fake"
+      "source": "fake",
+      "booking_token": null
     },
     "inbound": {
       "airline": "Avianca",
@@ -52,7 +53,8 @@
       "currency": "COP",
       "booking_url": "https://www.google.com/travel/flights?q=Flights+from+CTG+to+BOG+on+2027-02-12",
       "is_international": false,
-      "source": "fake"
+      "source": "fake",
+      "booking_token": null
     },
     "search_url": "https://www.google.com/travel/flights?q=Flights+from+BOG+to+CTG+on+2027-02-10"
   },
@@ -72,7 +74,8 @@
       "check_out_time": "12:00",
       "booking_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2",
       "thumbnail": null,
-      "source": "fake"
+      "source": "fake",
+      "property_token": null
     },
     "alternatives": [
       {
@@ -90,7 +93,8 @@
         "check_out_time": "12:00",
         "booking_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2",
         "thumbnail": null,
-        "source": "fake"
+        "source": "fake",
+        "property_token": null
       }
     ],
     "search_url": "https://www.google.com/travel/hotels/Cartagena?q=Cartagena&checkin=2027-02-10&checkout=2027-02-12&adults=2"

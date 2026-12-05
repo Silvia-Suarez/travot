@@ -1,0 +1,13 @@
+{
+  "result": "success",
+  "provider": "https://www.exchangerate-api.com",
+  "documentation": "https://www.exchangerate-api.com/docs/free",
+  "terms_of_use": "https://www.exchangerate-api.com/terms",
+  "time_last_update_unix": 1764892951,
+  "time_last_update_utc": "Fri, 05 Dec 2025 00:02:31 +0000",
+  "time_next_update_unix": 1764980281,
+  "time_next_update_utc": "Sat, 06 Dec 2025 00:18:01 +0000",
+  "time_eol_unix": 0,
+  "base_code": "COP",
+  "rates": {"COP": 1, "USD": 0.000256, "EUR": 0.000221, "MXN": 0.004612, "ARS": 0.3721}
+}

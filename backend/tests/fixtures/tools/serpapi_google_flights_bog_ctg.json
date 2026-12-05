@@ -1,0 +1,49 @@
+{
+  "search_metadata": {"id": "fixture", "status": "Success"},
+  "search_parameters": {"engine": "google_flights", "departure_id": "BOG", "arrival_id": "CTG", "outbound_date": "2027-03-10", "type": "2", "currency": "COP", "hl": "es"},
+  "best_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Aeropuerto Internacional El Dorado", "id": "BOG", "time": "2027-03-10 06:05"},
+          "arrival_airport": {"name": "Aeropuerto Internacional Rafael Núñez", "id": "CTG", "time": "2027-03-10 07:35"},
+          "duration": 90, "airplane": "Airbus A320", "airline": "Avianca",
+          "airline_logo": "https://www.gstatic.com/flights/airline_logos/70px/AV.png",
+          "travel_class": "Económica", "flight_number": "AV 9540", "legroom": "29 in", "extensions": []
+        }
+      ],
+      "total_duration": 90,
+      "carbon_emissions": {"this_flight": 61000, "typical_for_this_route": 61000, "difference_percent": 0},
+      "price": 312000, "type": "One way", "booking_token": "WyJDalJJ...fixture1"
+    }
+  ],
+  "other_flights": [
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Aeropuerto Internacional El Dorado", "id": "BOG", "time": "2027-03-10 09:00"},
+          "arrival_airport": {"name": "Aeropuerto Internacional José María Córdova", "id": "MDE", "time": "2027-03-10 10:00"},
+          "duration": 60, "airline": "LATAM", "flight_number": "LA 4321", "extensions": []
+        },
+        {
+          "departure_airport": {"name": "Aeropuerto Internacional José María Córdova", "id": "MDE", "time": "2027-03-10 11:30"},
+          "arrival_airport": {"name": "Aeropuerto Internacional Rafael Núñez", "id": "CTG", "time": "2027-03-10 12:45"},
+          "duration": 75, "airline": "LATAM", "flight_number": "LA 4380", "extensions": []
+        }
+      ],
+      "layovers": [{"duration": 90, "name": "Aeropuerto Internacional José María Córdova", "id": "MDE"}],
+      "total_duration": 225, "price": 205000, "type": "One way", "booking_token": "WyJDalJJ...fixture2"
+    },
+    {
+      "flights": [
+        {
+          "departure_airport": {"name": "Aeropuerto Internacional El Dorado", "id": "BOG", "time": "2027-03-10 15:20"},
+          "arrival_airport": {"name": "Aeropuerto Internacional Rafael Núñez", "id": "CTG", "time": "2027-03-10 16:50"},
+          "duration": 90, "airline": "JetSMART", "flight_number": "JA 5012", "extensions": []
+        }
+      ],
+      "total_duration": 90, "price": 189000, "type": "One way", "booking_token": "WyJDalJJ...fixture3"
+    }
+  ],
+  "price_insights": {"lowest_price": 189000, "price_level": "low", "typical_price_range": [180000, 350000]}
+}

@@ -1,0 +1,31 @@
+{
+  "search_metadata": {"id": "fixture", "status": "Success"},
+  "search_parameters": {"engine": "google_hotels", "q": "Cartagena", "check_in_date": "2027-03-10", "check_out_date": "2027-03-14", "adults": 2, "currency": "COP", "hl": "es"},
+  "properties": [
+    {
+      "type": "hotel", "name": "Hotel Casa San Agustín", "link": "https://www.hotelcasasanagustin.com/",
+      "property_token": "ChcIfixture1", "gps_coordinates": {"latitude": 10.4255, "longitude": -75.5492},
+      "check_in_time": "3:00 PM", "check_out_time": "12:00 PM",
+      "rate_per_night": {"lowest": "COP 1.250.000", "extracted_lowest": 1250000},
+      "total_rate": {"lowest": "COP 5.000.000", "extracted_lowest": 5000000},
+      "overall_rating": 4.7, "reviews": 812,
+      "images": [{"thumbnail": "https://lh5.googleusercontent.com/p/fixture1=s287", "original_image": "https://example.com/1.jpg"}]
+    },
+    {
+      "type": "hotel", "name": "Hotel Getsemaní Cartagena",
+      "property_token": "ChcIfixture2", "gps_coordinates": {"latitude": 10.4205, "longitude": -75.5466},
+      "check_in_time": "2:00 PM", "check_out_time": "11:00 AM",
+      "rate_per_night": {"lowest": "COP 280.000", "extracted_lowest": 280000},
+      "overall_rating": 4.3, "reviews": 1204, "images": []
+    },
+    {
+      "type": "vacation rental", "name": "Apartamento frente al mar en Bocagrande",
+      "link": "https://www.example-rentals.com/listing/123",
+      "property_token": "ChcIfixture3", "gps_coordinates": {"latitude": 10.3995, "longitude": -75.5563},
+      "rate_per_night": {"lowest": "COP 350.000", "extracted_lowest": 350000},
+      "total_rate": {"lowest": "COP 1.400.000", "extracted_lowest": 1400000},
+      "overall_rating": 4.5, "reviews": 64
+    }
+  ],
+  "serpapi_pagination": {"current_from": 1, "current_to": 3}
+}
