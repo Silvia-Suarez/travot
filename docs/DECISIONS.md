@@ -46,3 +46,4 @@
 - D-S4-1 · 2026-12-05 · Paleta cálida con acento teal (`#0E7C86`), tipografía Syne + Figtree, tokens Tailwind v4 vía `@theme`. · Evitar púrpura/plantilla Vite; look limpio mobile-first sin librerías pesadas.
 - D-S4-2 · 2026-12-05 · Sprint 0 guarda el wizard en `sessionStorage` y navega a `/trip/draft-local`; sin API aún. · Fase 0/schemas listos en develop, pero cliente/SSE pertenecen al Sprint 1.
 - D-S4-3 · 2026-12-05 · `VITE_USE_MOCKS` default `true` en `.env.development`; mocks leen `docs/fixtures/*.example.json`. · Permite flujo P0 sin backend; en checkpoint poner `VITE_USE_MOCKS=false`.
+- D-S4-4 · 2026-12-05 · Checkpoint: mocks **opt-in** (`VITE_USE_MOCKS === 'true'`); default = API real. · Cierra el checkpoint de integración; fixtures siguen disponibles para desarrollo offline.
