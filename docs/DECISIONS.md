@@ -22,6 +22,7 @@
 
 ## S2 — Agente
 
+- D-S2-1 · 2026-12-05 · Modelo `deepseek-flash` (V4.1-Flash) según la doc actual; `deepseek-v4-flash` está deprecado pero aún se acepta (misma facturación Flash). Thinking se alterna por request con `extra_body={"thinking":{"type":"enabled"|"disabled"}}` (por defecto está ENABLED, así que siempre se envía explícito). Salida estructurada: JSON mode (`response_format=json_object`) con el JSON Schema compacto en el system prompt + 1 reintento de reparación; la doc no aclara JSON mode en thinking (se prueba en vivo). En thinking, `temperature` no tiene efecto (solo se envía en non-thinking). Precios por 1M tokens: entrada $0.15 (miss) / $0.003 (hit), salida $0.60 (pico x2). · Verificado en api-docs.deepseek.com. `LLM_MODEL` en config.py aún tiene el default `deepseek-v4-flash`: conviene cambiarlo a `deepseek-flash`.
 ## S3 — API / Infra
 
 ## S4 — Frontend

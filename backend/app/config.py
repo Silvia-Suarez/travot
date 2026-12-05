@@ -11,7 +11,7 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = "postgresql://travot:travot@localhost:5432/travot"
     LLM_PROVIDER: str = "deepseek"
-    LLM_MODEL: str = "deepseek-v4-flash"
+    LLM_MODEL: str = "deepseek-flash"
     DEEPSEEK_API_KEY: str | None = None
     DEEPSEEK_BASE_URL: str = "https://api.deepseek.com"
     SERPAPI_API_KEY: str | None = None
